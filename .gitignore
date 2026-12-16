@@ -1,0 +1,8 @@
+/covers22.txt
+/check22
+/actual.txt
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out

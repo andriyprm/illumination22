@@ -1,0 +1,601 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdfsubject={Computer-assisted proof. No human verification claimed.},pdftitle={Twenty-two illuminating directions for centrally symmetric convex bodies in dimension four}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\un}{\mathbf 1}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Twenty-two illuminating directions in dimension four}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Twenty-two illuminating directions\\[3pt]
+for centrally symmetric convex bodies in $\R^4$\par}
+\end{center}
+\begin{abstract}
+A computer-assisted argument gives eleven pairs of opposite
+illuminating directions for every centrally symmetric convex body
+in $\R^4$. It also gives a covering by $22$ translates of the body
+scaled by $299999/300000$. In John position, the problem reduces
+to covering the intersection of the contact strips by eleven open
+cylinders of radius less than one. Three contact pairs are selected
+using their weights and the signs of their inner products. A quadratic
+inequality accounts for the other contacts. This leaves three real
+parameters in the geometric computation.
+\end{abstract}
+
+\section{Introduction}
+A vector $d$ illuminates a point $x$ on the boundary of a convex body
+$K$ if $x+sd\in\operatorname{int}K$ for some $s>0$. Write $I(K)$
+for the least number of directions illuminating the entire boundary.
+The illumination form of Hadwiger's covering conjecture
+\cite{Boltyanski,Hadwiger} asks whether $I(K)\le 2^n$ for every
+convex body in $\R^n$. The cube needs all $2^n$ directions, since
+each vertex prescribes the signs of every coordinate of an
+illuminating vector.
+
+In dimension four, Sun and Vritsiou~\cite{SV} proved the bound of
+$16$ for bodies invariant under all coordinate sign changes. Under
+central symmetry alone we obtain the following estimate.
+
+\begin{theorem}\label{thm}
+Every centrally symmetric convex body $K\subset\R^4$ can be illuminated
+by eleven pairs of opposite directions. Moreover, $K$ can be covered by
+$22$ translates of $(1-1/300000)K$.
+\end{theorem}
+
+Arman, Bondarenko and Prymak~\cite{ABP} obtained the bound of $72$
+using lattice coverings, and Pieck~\cite{Pieck} obtained $60$ by a
+spherical covering in John position. Prymak~\cite{Prymak} used the
+edges of a minimum-volume circumscribed parallelotope to obtain
+$32$. Xiang~\cite{Xiang} refined this construction to give $30$ by
+removing one pair of directions.
+
+\heading{Idea of the proof}
+A line through the origin supplies two opposite directions. If
+a boundary point is closer than one to that line, moving parallel
+to the line can bring it inside the unit ball. A bound on the
+circumradius alone loses information about which points could
+be far from the origin. We use the contact weights of the John
+ellipsoid to restrict those points. One finite calculation selects
+three useful contact pairs. A second supplies eleven lines for
+every allowed triple.
+
+\heading{Verification files}
+The two calculations use exact arithmetic. Section~\ref{reproduction}
+gives the commands and a digest identifying the programs and data.
+\begin{center}
+\url{https://github.com/andriyprm/illumination22}
+\end{center}
+
+\vfill
+\noindent\rule{.32\linewidth}{.4pt}\par
+{\footnotesize\noindent
+\textit{16 December 2026.}\quad
+\textit{2020 Mathematics Subject Classification.} Primary 52A20, Secondary 52C17.\par
+\noindent\textit{Key words and phrases.} Illumination number, Hadwiger's
+covering conjecture, central symmetry, John ellipsoid.\par
+\smallskip
+\noindent\textbf{Origin and curation.} OpenAI's ChatGPT generated the
+argument, exposition, programs and certificates in response to prompts
+and discussion with Andriy Prymak. Andriy Prymak curates this note
+and claims no authorship.\par
+\noindent\textbf{No human verification.} The curator has not verified
+the argument, programs or certificates. All reported checks were
+automated. No human verification, formal verification or peer review
+is claimed.\par}
+\newpage
+\section{From illumination to eleven lines}
+Both assertions are affine invariant. Put $K$ in John position, so its
+maximum-volume inscribed ellipsoid is the Euclidean unit ball $B$
+centered at $0$. By John's theorem
+\cite[Theorem~3.1]{Ball} there are unit contact normals $u_i$ and
+positive weights $\lambda_i$ such that
+\begin{equation}\label{john}
+ B\subseteq K\subseteq P=\{x:|\ip{u_i}{x}|\le1,\ 1\le i\le m\},
+ \qquad \sum_{i=1}^m\lambda_i u_i u_i^\tr=I_4 .
+\end{equation}
+Each $u_i$ represents a contact pair. We may take $m\le10$ since
+symmetric matrices of order four form a space of dimension ten.
+Vary the weights along a linear dependence until one vanishes and
+repeat. Taking traces and
+evaluating on $u_i$ gives $\sum\lambda_i=4$ and $\lambda_i\le1$.
+Also $\norm{x}^2=\sum\lambda_i\ip{u_i}{x}^2\le4$ on $P$.
+
+It suffices to find eleven unit vectors $v_j$ such that, writing
+$T(x)=\max_j|\ip{v_j}{x}|$ and $\alpha=24999/25000$, we have
+\begin{equation}\label{goal}
+ T(x)\ge \norm{x}/3\quad(x\in\R^4),\qquad
+ \norm{x}^2-T(x)^2<\alpha\quad(x\in P).
+\end{equation}
+Indeed, $\norm{x}^2-T(x)^2$ is the squared distance to the nearest line
+$\R v_j$. For $x\in\partial K$ choose a signed vector $v=\pm v_j$ with
+$t=\ip{v}{x}=T(x)$. Then $1/3\le t\le2$ and $x-tv\in\sqrt\alpha B$,
+so $-v$ illuminates $x$. Moreover,
+\[
+ x-\tfrac13 v=\left(1-\frac1{3t}\right)x+\frac1{3t}(x-tv)
+ \in\left(1-\frac{1-\sqrt\alpha}{3t}\right)K
+ \subseteq \left(1-\frac1{300000}\right)K,
+\]
+since $1-\sqrt\alpha>(1-\alpha)/2=1/50000$. The translates centered at
+$\pm v_j/3$ all contain $0$, so covering $\partial K$ covers $K$.
+
+\heading{Why three contacts help}
+For any three contacts, relabeled $1,2,3$, and $0\le w_i\le\lambda_i$,
+\begin{equation}\label{deficit}
+ 4-\norm{x}^2=\sum_{i=1}^m\lambda_i(1-\ip{u_i}{x}^2)
+ \ \ge\ \sum_{i=1}^3w_i(1-\ip{u_i}{x}^2)\qquad(x\in P).
+\end{equation}
+In a direction perpendicular to all three normals, the radius bound drops
+from $2$ to $\sqrt{4-\sum w_i}$. We seek large weights and small
+correlations.
+
+
+
+The estimate has two distinct uses. When $x$ is close to the
+common perpendicular of the three normals, the right side of
+\eqref{deficit} is large. In the other directions we can still
+use the individual strip inequalities. More precisely, the set
+we need to cover is contained in
+\[
+ \left\{x\in\R^4:
+ \begin{array}{l}
+ |\ip{u_i}{x}|\le1\quad (1\le i\le3),\\[2pt]
+ \norm{x}^2\le 4-\sum_{i=1}^3 w_i+\sum_{i=1}^3 w_i\ip{u_i}{x}^2
+ \end{array}\right\}.
+\]
+Up to an orthogonal transformation this region depends only on
+the three weights and the three pairwise inner products. For each
+of nine weight choices we shall cover a whole range of inner
+products. The next lemma links the two calculations.
+
+\heading{An example}
+For the cube $[-1,1]^4$ take the four coordinate normals with
+weight one. With the first three contacts and their full weights
+the quadratic inequality reduces to $x_4^2\le1$. Thus in this
+case it recovers precisely the missing strip. In general it keeps
+some information from as many as seven omitted contact pairs.
+\newpage
+\section{Choosing the contacts}
+Write $p_{ab}=\ip{u_a}{u_b}$, $q_{ab}=p_{ab}^2$ and $\kappa=1.55$.
+For three distinct indices put
+\[
+ F_{abc}=q_{ab}+q_{bc}+q_{ca}+\kappa p_{ab}p_{bc}p_{ca}.
+\]
+Reversing a normal leaves $F$ unchanged. A negative product permits a larger
+sum of squares at fixed $F$. All decimals are exact.
+
+\begin{lemma}\label{select}
+There is a triple with weights $x\ge y\ge z$, $x\ge.4$ and $z\ge.2$,
+whose $F$ is strictly below the entry in the following table.
+\[
+\begin{array}{c|ccccc}
+ z &[.2,.25)&[.25,.3)&[.3,.345)&[.345,.375)&[.375,1]\\ \hline
+ y<.375   &.31 &.365 &.42 &.47 & - \\
+ y\ge.375 &.38 &.43  &.48 &.50 &.53
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Keep the $n$ contacts of weight at least $.2$, including a largest
+one, now indexed by $0$, of weight $h\ge.4$. We have $n\ge3$ since
+$2+8(.2)<4$. Their total weight $S$ satisfies
+$4-(10-n)/5\le S\le4$. Suppose every eligible triple fails the strict
+inequality. Sums in this section are over retained contacts unless
+otherwise indicated.
+
+Number the five intervals from $1$ to $H=5$. Write $j(k)$ for the
+interval of $\lambda_k$. Let $T_{ij}$ be the table entry for two
+weights in intervals $i,j$, taken in decreasing order, and a third
+weight at least $.4$. This works even when the third weight is not
+largest, since all weights at least $.4$ lie in interval $H$.
+For each $i$, denote the number and total weight of its contacts
+\emph{other than $0$} by $m_i,X_i$. Omit empty groups in sums.
+
+\heading{A lower bound for one pair}
+Take distinct $a,b$ with weights $v\ge.4$ and $w$, respectively,
+and $j(b)=i$. Then
+\begin{equation}\label{pair}
+ 0\le\sum_{k\ne a,b}\lambda_k(F_{abk}-T_{i,j(k)})
+ \le D(v,w)q_{ab}-N_i(v,w),
+\end{equation}
+where
+\begin{align*}
+ D(v,w)&=S+\kappa-(2+\kappa)(v+w),\\
+ N_i(v,w)&=T_{iH}h+\sum_j T_{ij}X_j-2+(1-T_{iH})v+(1-T_{ii})w .
+\end{align*}
+Indeed, over the full family $\sum_k\lambda_k p_{ak}p_{bk}=p_{ab}$
+by \eqref{john}. Hence the full sum of $\lambda_k F_{abk}$ for
+$k\ne a,b$ equals $2-v-w+[4+\kappa-(2+\kappa)(v+w)]q_{ab}$.
+Each omitted contact has $F_{abk}\ge q_{ab}$ since
+$\kappa|p_{ab}p_{ak}p_{bk}|\le2|p_{ak}p_{bk}|\le q_{ak}+q_{bk}$.
+We can therefore replace $4$ by $S$ for an upper bound. Subtracting
+the table entries gives \eqref{pair}.
+
+Put $f_i(v,w)=0$ if $N_i(v,w)\le0$ and $f_i(v,w)=N_i(v,w)/D(v,w)$
+otherwise. Then $q_{ab}\ge f_i(v,w)$. On $[0,v]\times[0,w]$ for a feasible pair either $N_i\le0$ throughout or $D>0$ throughout
+by \eqref{pair}. In the latter case $(N_i)_+$ and $1/D$ are nonnegative,
+nondecreasing and convex in each argument separately. The same holds
+for their product and for $w f_i(v,w)$. Thus we may lower either weight,
+and for $a$ outside group $i$ and $.4\le v\le\lambda_a$, Jensen gives
+\begin{equation}\label{jensen}
+ \sum_{b\in i}\lambda_b q_{ab}\ge
+ \sum_{b\in i}\lambda_b f_i(v,\lambda_b)\ge X_i f_i(v,X_i/m_i).
+\end{equation}
+In particular, set $\Delta_b=q_{0b}-f_{j(b)}(h,\lambda_b)\ge0$ for $b\ne0$.
+Evaluating \eqref{john} on $u_0$ yields
+\begin{equation}\label{budget}
+ 0\le\sum_{b\ne0}\lambda_b\Delta_b
+ \le R:=1-h-\sum_i X_i f_i(h,X_i/m_i).
+\end{equation}
+
+\newpage
+\noindent\textbf{The signs of the inner products.}\enspace
+When $R$ is small, \eqref{budget} limits the excess in \eqref{pair}.
+Suppose $m_H\ge2$. Select the $r=\min(3,m_H)$ largest members of
+group $H$ together with $0$, forming a set $A$. Suppose each selected
+weight is at least $\ell\ge.4$ and the average of any two is at
+least $\mu\ge\ell$. Since $f_H$ depends only on the sum
+of its arguments, any $d\le f_H(\mu,\mu)$ bounds every $q_{ab}$ in
+$A$ from below. Use the following test when
+\[
+ d>1/9,\qquad E=3d+\kappa d\sqrt d-T_{HH}>0 .
+\]
+If $p_{0b}p_{bc}p_{c0}>0$ for distinct $0,b,c\in A$, then
+$F_{0bc}-T_{HH}\ge E+\Delta_b+\Delta_c$. Since the numerator in
+$f_H(h,\lambda_b)$ is positive, \eqref{pair} gives
+\[
+ D(h,\ell)\Delta_b\ge\ell(E+\Delta_b+\Delta_c)
+\]
+and likewise for $c$. Adding forces $D(h,\ell)>2\ell$ and, since
+$\ell(\Delta_b+\Delta_c)\le R$,
+\begin{equation}\label{positive}
+ (D(h,\ell)-2\ell)R\ge 2\ell^2 E.
+\end{equation}
+If \eqref{positive} fails, orient the selected normals so that
+$p_{0b}<0$ for $b\ne0$ in $A$. Every triangle through $0$ in $A$
+has negative product, so all pairwise inner products are at most
+$-\sqrt d<-1/3$. This rules out $r=3$, since the sum of four such
+unit vectors would have negative squared norm.
+
+For $r=2$, apply \eqref{john} to the three normals in $A$ and to
+their sum $s$. The four squared norms total $3+\norm{s}^2\le6-6\sqrt d$.
+For a retained contact $k$ outside $A$ in group $i$, let $x,y,z$
+be its inner products with the three normals, ordered so that $xy\ge0$.
+Each square is at least $f_i(\ell,\lambda_k)$, so
+\[
+ x^2+y^2+z^2+(x+y+z)^2\ge x^2+y^2+\tfrac12(x+y)^2
+ \ge4 f_i(\ell,\lambda_k).
+\]
+Each contact in $A$ contributes at least $1+2d$ before weighting.
+Summing and using \eqref{jensen} gives the necessary inequality
+\begin{equation}\label{negative}
+ (1+2d)(h+X_H)+4\sum_{i<H}X_i f_i(\ell,X_i/m_i)
+ \le6-6\sqrt d .
+\end{equation}
+
+\heading{Finite verification}
+The program \texttt{verify\_selection.py} considers $3\le n\le10$
+and every multiplicity vector with $\sum m_i=n-1$. Enclose $h$ in
+$[.4,1]$ and each $X_i$ in $m_i$ times its closed interval, keeping
+the assigned table entries. Tighten the box $L\le(h,X_1,\dots,X_H)\le U$
+using the bounds on $S$ and $X_j\le m_jh$ for the highest occupied
+group $j$. For the sign test use
+\[
+ \ell=\frac{L_H-(r-1)U_0}{m_H-r+1},\qquad
+ \mu=\frac{L_H-(r-2)U_0}{m_H-r+2}.
+\]
+Indeed, discard the largest $r-1$ or $r-2$ weights of group $H$.
+The largest remaining weight or the mean of the two largest remaining
+weights is at least the remaining mean.
+
+Use lower endpoints for the masses and arguments in $N_i$, and
+the same arguments in $D$ with $S=\min(4,\sum_{j=0}^H U_j)$.
+For a nonpositive lower numerator use zero. Otherwise the upper
+denominator must be positive and division gives a lower bound for
+$f_i$. The code caps the bound at $2$ and uses $2$ also in the
+infeasible case, since $q_{ab}\le1$. Use these lower bounds and $L$
+in the nonnegative sums of \eqref{budget} and \eqref{negative}.
+The code uses integer arithmetic and rounds bounds outwards in
+millionths, using integer square root to bound $\sqrt d$ from below.
+
+Exclude a box if $R<0$. When $\ell,d,E$ meet the stated conditions
+and \eqref{positive} fails, exclude it if $r=3$ or \eqref{negative}
+fails. Bisect the widest remaining coordinate, counting the width
+of $h$ three times. All $1\,323$ initial boxes meeting the sum bounds
+are resolved in $52\,229$ visits, including subdivisions.
+\end{proof}
+
+\newpage
+\section{A uniform estimate for a box of inner products}
+Fix a triple given by Lemma~\ref{select}. Let $z_0$ be the left
+endpoint of the column containing $z$. In decreasing weight order, the lower bounds in \eqref{deficit} are taken to be
+\[
+ (.4,z_0,z_0)\quad\text{if }y<.375,\qquad
+ (.4,.375,z_0)\quad\text{if }y\ge.375 .
+\]
+Relabel and reverse normals so that their Gram matrix is
+\[
+ \Gamma=\begin{pmatrix}1&a&b\\ a&1&c\\ b&c&1\end{pmatrix},
+ \qquad 0\le |c|\le b\le a<3/4 .
+\]
+Indeed, first order the three absolute inner products, then make the
+largest two nonnegative. The bound on $a$ follows from
+$a^2\le F(a,b,c):=a^2+b^2+c^2+\kappa abc<.53$.
+The lower weights must follow the same permutation. The nine table
+entries thus give $39$ ordered assignments, each with its threshold.
+
+For a box of side $1/N$ in $(a,b,c)$, a certificate specifies
+weights $.2\le w_i\le.4$ no larger than the assigned lower weights, a nonsingular
+$3\times3$ matrix $C$ with rows $c_i$ of norm at most one, errors
+$0<\delta_i\le1$, and eleven vectors $d_j\in\R^4$ of norms in $(0,1]$.
+Append a zero coordinate to each $c_i$ when used in $\R^4$.
+The next estimate applies to all triples in the box.
+
+\heading{Aligning the normals}
+Put $M=10^6$, $\Gamma_0=CC^\tr$ and $A=\Gamma_0^{-1}$.
+The checker bounds each entry of the difference between $\Gamma_0$
+and the Gram matrix at the box center by $4/M$ in absolute value.
+Thus $|(\Gamma-\Gamma_0)_{ij}|\le E_{ij}$, where
+\[
+ E_{ij}=\frac4M+\frac{\un_{i\ne j}}{2N}.
+\]
+With $\norm{\cdot}_\infty$ the maximum absolute row sum, it checks
+\begin{equation}\label{pert}
+ \rho=\left(\frac1N+\frac{12}{M}\right)\norm{A}_\infty<1,\qquad
+ \sum_{r,s} E_{ir}|A_{rs}|E_{is}\le\delta_i^2(1+\sqrt{1-\rho})^2.
+\end{equation}
+To see why this suffices, take $Q=(C^{-1}\Gamma C^{-\tr})^{1/2}$.
+In operator norm,
+\[
+ \norm{Q^2-I}\le\norm{C^{-1}}^2\norm{\Gamma-\Gamma_0}
+ \le\norm{A}_\infty\norm{\Gamma-\Gamma_0}_\infty\le\rho .
+\]
+The rows of $CQ$ have Gram matrix $\Gamma$, so we may use them
+as the actual normals after an orthogonal change of coordinates.
+Since
+\[
+ CQ-C=(\Gamma-\Gamma_0)C^{-\tr}(Q+I)^{-1},
+\]
+the second test in \eqref{pert} bounds the squared norm of row $i$
+before the last factor. This factor has norm at most
+$(1+\sqrt{1-\rho})^{-1}$, giving $\norm{u_i-c_i}\le\delta_i$.
+
+\heading{A common outer bound}
+For $x\in P$ write $s=|\ip{u_i}{x}|\le1$. The component of $c_i$
+perpendicular to $u_i$ has norm at most $\delta_i$, so
+$|\ip{c_i}{x}|\le s+\delta_i\sqrt{4-s^2}\le1+\sqrt3\,\delta_i$
+by monotonicity. Also $s^2-\ip{c_i}{x}^2\le4\delta_i$, since $\big|s-|\ip{c_i}{x}|\big|\le2\delta_i$ and we need only consider
+$|\ip{c_i}{x}|<s$. Thus \eqref{deficit} implies
+\begin{equation}\label{outer}
+ |\ip{c_i}{x}|\le L_i:=1+\frac{\lceil1.733M\delta_i\rceil}{M},
+ \quad \norm{x}^2\le D_0+\sum_{i=1}^3w_i\ip{c_i}{x}^2,\quad
+ D_0=4-\sum_{i=1}^3 w_i(1-4\delta_i).
+\end{equation}
+
+\newpage
+\section{Why vertices and edges suffice}
+For the eleven vectors of one certificate write
+$t(x)=\max_j|\ip{d_j}{x}|$. Normalizing the $d_j$ to unit length
+can only increase this maximum. To prove \eqref{goal} consider the
+five-dimensional polytope
+\[
+ \mathcal P=\{(x,t): |\ip{d_j}{x}|\le t\le1.9\ (1\le j\le11),\
+                       |\ip{c_i}{x}|\le L_i\ (1\le i\le3)\}.
+\]
+The first four $d_j$ are checked to be independent. The inequality
+$\norm{x}\le3t$ is checked at the vertices, hence holds throughout
+$\mathcal P$ by convexity. Scaling $(x,t(x))$ down into $\mathcal P$
+gives $t(x)\ge\norm{x}/3$ for every $x$.
+
+For the second assertion of \eqref{goal} put
+\[
+ G(x,t)=\norm{x}^2-t^2-\alpha,\qquad
+ \phi(x)=\sqrt{D_0-\alpha+\sum_{i=1}^3 w_i\ip{c_i}{x}^2}.
+\]
+Since $D_0-\alpha>0$, the function $\phi$ is the norm of an affine map and hence convex. If $x\in P$ and $G(x,t(x))\ge0$, then
+$t(x)\le\sqrt{4-\alpha}<1.9$ and \eqref{outer} gives $t(x)\le\phi(x)$.
+Thus the point $(x,t(x))$ lies on a face $t=\pm\ip{d_j}{x}$ of
+$\mathcal P$ and satisfies
+\begin{equation}\label{bad}
+ G(x,t)\ge0,\qquad \phi(x)-t\ge0.
+\end{equation}
+
+\begin{lemma}\label{edge}
+If \eqref{bad} holds anywhere on a face $t=\pm\ip{d_j}{x}$, it holds
+at a vertex or on an edge of that face.
+\end{lemma}
+\begin{proof}
+Both functions in \eqref{bad} are convex on the face, the first
+because $\norm{d_j}\le1$. Take a point satisfying \eqref{bad} in
+the relative interior of a subface of least possible dimension.
+If this dimension is at least two, choose a nonzero vector parallel
+to the subface on which the derivative of $G$ vanishes. Choose its
+sign so the derivative of $\phi-t$ is nonnegative. By convexity both
+inequalities persist along this ray up to the relative boundary,
+contradicting minimality.
+\end{proof}
+
+\heading{The edge test}
+Write $H=t^2-\phi(x)^2$, so the second condition in \eqref{bad}
+is $H\le0$. The verifier finds no vertex with $H=0$ and checks $G<0$
+at every vertex with $H<0$. On an edge of a face $t=\pm\ip{d_j}{x}$,
+if $H<0$ at both ends, then $G<0$ on the whole edge by convexity.
+If $H>0$ at both ends, it stays positive because $\{t>\phi(x)\}$ is convex.
+For opposite signs check $G<0$ also at the unique crossing $H=0$.
+Convexity of $G$ then settles the whole portion with $H\le0$.
+
+This last comparison is exact. Use homogeneous endpoints $p,q$ with
+positive last coordinates and $H(p)<0<H(q)$, homogenizing both
+quadratics. On $p+\tau q$ the forms $H,G$ become
+$h_0+h_1\tau+h_2\tau^2$ and $g_0+g_1\tau+g_2\tau^2$, respectively.
+Since $h_0<0<h_2$, there is just one positive root of $H$.
+At this root the sign of $G$ is the sign of the affine polynomial
+$h_2G-g_2H$. If its zero is positive, comparison with the root
+requires only the sign of $H$ at this rational zero. In all other
+cases its sign on $\tau>0$ is immediate.
+
+\heading{Recovering the directions}
+Let $U$ have as rows the three selected normals in their original
+John coordinates, in the chosen order and with the chosen signs.
+The rows of $(CQ)^{-1}U$ are orthonormal since
+$UU^\tr=(CQ)(CQ)^\tr$. Complete these rows to an orthogonal
+matrix $O$. Then $U=(CQ\ \ 0)O$, so a successful record gives
+\[
+ v_j=O^\tr d_j/\norm{d_j}\qquad(1\le j\le11)
+\]
+in \eqref{goal}. The illuminating directions are $\pm v_j$,
+and the translation vectors are $\pm v_j/3$ in these coordinates.
+
+\newpage
+\section{Completeness of the certificate}
+The accompanying \texttt{check\_cover22.cpp} checks the estimates
+of Sections~4 and~5 for each record of \texttt{covers22.txt}, then
+verifies that the records account for all triples allowed by
+Lemma~\ref{select}. We describe the two enumerations.
+
+\heading{Vertices and edges}
+Start with the first four pairs of inequalities
+$|\ip{d_j}{x}|\le t$ and $t\le1.9$. This gives a pyramid with
+apex $0$ and sixteen base vertices obtained by solving
+$\ip{d_j}{x}=\pm1.9$ for all sign choices. Insert the remaining
+half-spaces one at a time. Each new vertex is the intersection of
+the cutting hyperplane with an old edge. In dimension five its
+endpoints share at least four tight inequalities. The checker keeps
+the surviving vertices and tests every such pair on opposite sides
+of the cut. It checks that no cut passes through a nonzero vertex,
+so these vertices remain simple. The same test with a shared equality $t=\pm\ip{d_j}{x}$ finds the edges needed in Lemma~\ref{edge}.
+
+\heading{Boxes and weights}
+Start with $N=32$ and closed boxes of side $1/N$ with lower corner
+$(i,j,k)/N$, where
+\[
+ 0\le i<3N/4,\qquad 0\le j\le i,\qquad -1-j\le k\le j.
+\]
+These bounds cover $0\le|c|\le b\le a<3/4$ at every level. In fact
+use $i=\lfloor Na\rfloor$, $j=\lfloor Nb\rfloor$ and
+$k=\lfloor Nc\rfloor$ for $c\ge0$, or $k=-1-\lfloor N|c|\rfloor$
+otherwise. These choices are nested under doubling $N$.
+
+Put $a_0=i/N$, $b_0=j/N$ and let $c_0$ be the projection of
+$-\kappa a_0b_0/2$ onto the $c$-interval. Then
+\[
+ F(a,b,c)\ge F(a_0,b_0,c_0).
+\]
+Indeed, for fixed $a,b$ the minimizing $c_*$ is the projection of
+$-\kappa ab/2$ onto that interval. We have $|c_*|\le b$ since the
+interval meets $[-b_0,b_0]$. The minimized function has partial
+derivatives $2b+\kappa ac_*\ge0$ and $2a+\kappa bc_*\ge0$ on
+$b_0\le b\le a\le3/4$. Decrease $b$ to $b_0$ and then $a$ to $a_0$.
+
+For each of the $39$ assignments with threshold at least this lower
+bound, require a record on this box or an ancestor with weights
+componentwise at most the assigned ones. For outstanding assignments
+subdivide into eight children and repeat. The check finishes by
+$N=1024$, after visiting $122\,144$ boxes, of which $96\,563$ carry
+data. This proves \eqref{goal} and hence Theorem~\ref{thm}.
+
+\heading{Data format}
+Each record consists of $63$ integers. In order these encode
+$(N,i,j,k)$, the three $1000w_i$, the three $M\delta_i$, the nine
+entries of $MC$ in row order and the eleven vectors $Md_j$, with
+$M=10^6$. Testing \eqref{pert} only requires rational arithmetic,
+since the square root can be isolated and the signs checked before
+squaring.
+
+\heading{Counts}
+The geometric checker uses rational
+arithmetic for the perturbation bounds and homogeneous integer
+coordinates for vertices. The last column counts crossings on edges of the faces $t=\pm\ip{d_j}{x}$.
+\[
+\begin{array}{r|r|r|r}
+N &\text{Records}&\text{Vertices}&\text{Crossings}\\ \hline
+32 &2\,246&466\,024&215\,582\\
+64 &66\,669&13\,968\,179&6\,805\,268\\
+128&145\,269&30\,412\,839&14\,899\,586\\
+256&51\,722&10\,747\,280&5\,254\,210\\
+512&12\,530&2\,571\,796&1\,298\,520\\
+1024&96&19\,610&10\,760\\ \hline
+\text{Total}&278\,532&58\,185\,728&28\,483\,926
+\end{array}
+\]
+The search for the directions need not be repeated. The rational
+data in each record suffice to test the inequalities on its entire box.
+
+
+\newpage
+\section{Reproducing the computations}\label{reproduction}
+The programs, certificate data, expected output and instructions are
+available together at
+\begin{center}
+\url{https://github.com/andriyprm/illumination22}
+\end{center}
+The SHA-256 digest of the file \texttt{SHA256SUMS} identifying the
+computational files used here is
+\begin{center}
+{\small\ttfamily 6bc254eceb6f83dc7861b70ce89c41a8c7050047703ef02718716e15284b2771}
+\end{center}
+On Linux with Python~3.8 or later, a C++17 compiler, GMP with its
+C++ interface and the usual command-line utilities, run
+\texttt{sh verify.sh} in the repository root. The script checks the
+file hashes, decompresses the data, runs the two checks and compares
+their output with \texttt{expected.txt}. The essential commands are
+\begin{verbatim}
+python3 verify_selection.py
+gzip -dc covers22.txt.gz > covers22.txt
+g++ -O3 -std=c++17 check_cover22.cpp -lgmpxx -lgmp -o check22
+./check22 covers22.txt
+\end{verbatim}
+
+Both checks must terminate successfully. The selection program prints
+the number of multiplicity vectors passing the sum test and the number of boxes
+visited for each $n$. The geometric verifier prints counts by grid
+level and checks all $39$ ordered weight assignments. These runs
+test the finite assertions used in the argument. The mathematical
+reductions and the implementations still require review.
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{ABP} A.~Arman, A.~V.~Bondarenko and A.~Prymak,
+\emph{On Hadwiger's covering problem in small dimensions},
+Canad. Math. Bull. \textbf{68} (2025), 1239--1250.
+\href{https://doi.org/10.4153/S0008439525000384}{doi:10.4153/S0008439525000384}.
+\bibitem{Ball} K.~Ball, \emph{An elementary introduction to modern convex
+geometry}, in \emph{Flavors of Geometry}, MSRI Publications \textbf{31}
+(1997), 1--58.
+\bibitem{Boltyanski} V.~G.~Boltyanski,
+\emph{The problem of illuminating the boundary of a convex body},
+Izv. Mold. Fil. Akad. Nauk SSSR (1960), no.~10 (76), 77--84 (in Russian).
+\bibitem{Hadwiger} H.~Hadwiger, \emph{Ungel\"oste Probleme, Nr.~20},
+Elem. Math. \textbf{12} (1957), 121.
+\bibitem{Pieck} C.~Pieck,
+\emph{A new upper bound $H_4^s\le60$ for Hadwiger's covering problem on
+centrally symmetric convex bodies in $\R^4$}, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.24620286}{doi:10.5281/zenodo.24620286}.
+\bibitem{Prymak} A.~Prymak,
+\emph{Thirty-two illuminating directions for centrally symmetric convex
+bodies in $\R^4$}, \href{https://hexagonmath.org/2612.00234v1}{Hexagon 2612.00234v1} (2026).
+\bibitem{SV} W.~R.~Sun and B.-H.~Vritsiou,
+\emph{Illuminating $1$-unconditional convex bodies in $\R^3$ and
+$\R^4$, and certain cases in higher dimensions}, Canad. J. Math.,
+published online (2025). \href{https://doi.org/10.4153/S0008414X25101260}{doi:10.4153/S0008414X25101260}.
+\bibitem{Xiang} C.~Xiang,
+\emph{Thirty illuminating directions for centrally symmetric convex
+bodies in dimension four}, \href{https://hexagonmath.org/2612.01867v1}{Hexagon 2612.01867v1} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
+
