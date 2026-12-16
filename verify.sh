@@ -1,24 +1,29 @@
 #!/bin/sh
-# Run from any directory. Only the temporary directory receives generated files.
+# Reassemble the published inputs without changing any file in the checkout.
 set -eu
 export LC_ALL=C
-cd "$(dirname "$0")"
-sha256sum -c SHA256SUMS
-work=$(mktemp -d)
-trap 'rm -rf -- "$work"' EXIT
-trap 'exit 1' INT HUP TERM
-gzip -dc covers22.txt.gz > "$work/covers22.txt"
-cp covers22.sha256 "$work/"
-(cd "$work" && sha256sum -c covers22.sha256)
-python3 verify_selection.py > "$work/actual.txt"
-case "${JOBS:-1}" in
-    1) set -- ;;
-    0|*[!0-9]*) echo "JOBS must be a positive integer" >&2; exit 2 ;;
-    *) export OMP_NUM_THREADS="$JOBS"; set -- -fopenmp ;;
-esac
-"${CXX:-g++}" -O3 -std=c++17 "$@" check_cover22.cpp -lgmpxx -lgmp -o "$work/check22"
-"$work/check22" "$work/covers22.txt" >> "$work/actual.txt"
-cat "$work/actual.txt"
-diff -u expected.txt "$work/actual.txt"
-echo "Both exact checks passed."
 
+case "$#:${1:-}" in
+    0:) mode=verify
+        work=$(mktemp -d)
+        trap 'rm -rf -- "$work"' EXIT
+        trap 'exit 1' INT HUP TERM ;;
+    2:--extract) mode=extract
+        mkdir -- "$2"
+        work=$(cd -- "$2" && pwd -P) ;;
+    *) echo "Usage: sh verify.sh [--extract NEW_DIRECTORY]" >&2; exit 2 ;;
+esac
+case "$work" in /*) ;; *) work=$(cd -- "$work" && pwd -P) ;; esac
+cd "$(dirname "$0")"
+sha256sum --quiet -c data/SHA256SUMS
+cp SHA256SUMS verify_selection.py check_cover22.cpp covers22.sha256 expected.txt \
+    check_cover22_alt.py directions22.py frame.json data/verify.sh "$work/"
+cat data/part-??.bin > "$work/covers22.txt.gz"
+cd "$work"
+if [ "$mode" = extract ]; then
+    sha256sum -c SHA256SUMS
+    echo "Verified inputs in $work"
+else
+    sha256sum --quiet -c SHA256SUMS
+    sh verify.sh
+fi
